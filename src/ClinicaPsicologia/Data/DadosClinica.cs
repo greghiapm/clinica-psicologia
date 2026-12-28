@@ -7,26 +7,26 @@ public static class DadosClinica
 {
     public const string Nome = "Acolher";
     public const string Subtitulo = "Clínica de Psicologia";
-    public const string Endereco = "Rua das Palmeiras, 123 — sala 4 · Centro, Londrina/PR";
+    public const string Endereco = "Rua das Palmeiras, 123, sala 4, Centro, Londrina/PR";
     public const string Telefone = "(43) 3000-0000";
     public const string WhatsApp = "(43) 90000-0000";
     public const string Email = "contato@acolher.exemplo";
-    public const string Horario = "Segunda a sexta, 8h às 20h · Sábado, 8h às 12h";
+    public const string Horario = "Segunda a sexta, 8h às 20h. Sábado, 8h às 12h";
 
     public static readonly IReadOnlyList<Servico> Servicos =
     [
         new("individual", "Psicoterapia individual",
             "Espaço seguro para falar sobre ansiedade, autoestima, luto, relações e momentos de mudança.",
-            "🌿", 50, 180m, PermiteOnline: true),
+            50, 180m, PermiteOnline: true),
         new("casal", "Terapia de casal",
             "Ajuda para o casal melhorar a comunicação, lidar com conflitos e reconstruir acordos.",
-            "🤝", 80, 260m, PermiteOnline: true),
+            80, 260m, PermiteOnline: true),
         new("infantil", "Psicologia infantil",
             "Atendimento lúdico para crianças de 4 a 12 anos, com orientação contínua aos responsáveis.",
-            "🧸", 50, 190m, PermiteOnline: false),
+            50, 190m, PermiteOnline: false),
         new("avaliacao", "Avaliação psicológica",
             "Entrevista inicial do processo de avaliação, com testes padronizados e laudo ao final.",
-            "📋", 90, 320m, PermiteOnline: false),
+            90, 320m, PermiteOnline: false),
     ];
 
     private static IReadOnlyList<JanelaAtendimento> Semana(DayOfWeek[] dias, int deHora, int ateHora) =>

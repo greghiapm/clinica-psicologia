@@ -9,9 +9,9 @@ public class AgendaServiceTests
     private static readonly DateTimeOffset Agora = new(2026, 12, 10, 9, 0, 0, TimeSpan.Zero);
     private static readonly DateOnly Segunda = new(2026, 12, 14);
 
-    private static readonly Servico Individual = new("individual", "Psicoterapia individual", "", "", 50, 180m, true);
-    private static readonly Servico Infantil = new("infantil", "Psicologia infantil", "", "", 50, 190m, false);
-    private static readonly Servico Casal = new("casal", "Terapia de casal", "", "", 80, 260m, true);
+    private static readonly Servico Individual = new("individual", "Psicoterapia individual", "", 50, 180m, true);
+    private static readonly Servico Infantil = new("infantil", "Psicologia infantil", "", 50, 190m, false);
+    private static readonly Servico Casal = new("casal", "Terapia de casal", "", 80, 260m, true);
 
     private static readonly Profissional Ana = new("ana", "Ana Souza", "CRP", "TCC", "",
         ["individual", "infantil"],
