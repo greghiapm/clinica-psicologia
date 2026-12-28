@@ -10,7 +10,6 @@ public sealed record Servico(
     string Id,
     string Nome,
     string Descricao,
-    string Icone,
     int DuracaoMinutos,
     decimal Valor,
     bool PermiteOnline);
