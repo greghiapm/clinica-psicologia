@@ -48,8 +48,24 @@ button { font: inherit; }
 /* ---------- topo ---------- */
 .faixa-demo {
     background: var(--verde-escuro); color: #e6efe8; text-align: center;
-    font-size: 0.82rem; padding: 0.35rem 1rem;
+    font-size: 0.95rem; padding: 0.2rem 1rem;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 0.6rem;
 }
+.faixa-demo button {
+    background: none; border: 0; border-bottom: 3px solid transparent; color: #fff; cursor: pointer; min-height: 44px; padding: 0 0.6rem;
+}
+.faixa-demo button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.faixa-demo button[aria-pressed=true] { font-weight: 700; border-color: #fff; text-decoration: none; }
+.faixa-demo :focus-visible { outline-color: #fff; }
+
+/* cada área troca só as cores; o resto do visual é o mesmo */
+.area-fisioterapia {
+    --verde: #28607f; --verde-escuro: #1b4259; --verde-claro: #e2edf3; --areia: #f1f4f5; --terracota: #c8452f; --terracota-escuro: #a83521;
+}
+.area-estetica {
+    --verde: #7c4a63; --verde-escuro: #552f43; --verde-claro: #f3e6ec; --areia: #f7f3f4; --terracota: #b3702a; --terracota-escuro: #8a5216;
+}
+.site { color: var(--texto); }
 .topo {
     position: sticky; top: 0; z-index: 20;
     background: var(--branco);
@@ -189,6 +205,11 @@ button { font: inherit; }
     padding: 2rem; display: grid; gap: 0.8rem; justify-items: start;
 }
 .confirmacao h3 { font-size: 1.6rem; color: var(--verde-escuro); }
+.acoes-confirmacao { margin-top: 0.6rem; }
+.lembrete { border-top: 1px solid var(--borda); padding-top: 1rem; width: 100%; }
+.lembrete summary { cursor: pointer; font-weight: 600; color: var(--verde-escuro); }
+.lembrete p { background: var(--verde-claro); border-radius: 2px var(--raio) var(--raio) var(--raio); padding: 0.8rem 1rem; margin: 0.8rem 0; max-width: 34rem; }
+.lembrete a { text-decoration: underline; }
 .protocolo { background: var(--verde-claro); padding: 0.4rem 1rem; border-radius: var(--raio); }
 .aviso { color: var(--suave); font-size: 0.85rem; max-width: 46ch; }
 

@@ -1,12 +1,17 @@
 @page "/"
-@inject AgendaService Agenda
-@inject IAgendaOnline AgendaOnline
+@inject Consultorios Consultorios
+@inject NavigationManager Navegacao
 @inject IJSRuntime JS
 
-<PageTitle>@DadosClinica.Nome · @DadosClinica.Subtitulo</PageTitle>
+<PageTitle>@DadosClinica.Nome, @Segmento.Subtitulo</PageTitle>
 
-<div class="faixa-demo">
-    Projeto fictício de portfólio, desenvolvido em C# com Blazor WebAssembly (.NET 10)
+<div class="site area-@Segmento.Id">
+<div class="faixa-demo" role="group" aria-label="Área da clínica nesta demonstração">
+    <span>Clínica fictícia. Ver este modelo para:</span>
+    @foreach (var s in Segmentos.Todos)
+    {
+        <button type="button" aria-pressed="@(s == Segmento ? "true" : "false")" @onclick="() => Trocar(s.Id)">@s.Nome</button>
+    }
 </div>
 
 <header class="topo">
@@ -28,24 +33,20 @@
     <section id="inicio" class="hero">
         <div class="container hero-grid">
             <div>
-                <h1>Um lugar seguro para cuidar de você</h1>
-                <p class="lead">
-                    Psicoterapia para adultos, casais e crianças, com escuta sem julgamentos e
-                    profissionais registrados no Conselho Regional de Psicologia. Sessões presenciais em
-                    Londrina ou por vídeo.
-                </p>
+                <h1>@Segmento.Titulo</h1>
+                <p class="lead">@Segmento.Apresentacao</p>
                 <div class="acoes">
-                    <a href="#agendar" class="btn">Agendar primeira sessão</a>
+                    <a href="#agendar" class="btn">@Segmento.Botao</a>
                 </div>
             </div>
-            <img class="hero-sala" src="img/poltrona.webp" width="1024" height="818" alt="Poltrona de madeira e tecido terracota junto a uma parede clara, em piso de madeira" />
+            <img class="hero-sala" src="@Segmento.Foto.Arquivo" width="@Segmento.Foto.Largura" height="@Segmento.Foto.Altura" alt="@Segmento.Foto.Descricao" />
         </div>
     </section>
 
     <section id="servicos" class="secao">
         <div class="container">
             <h2 class="titulo">Atendimentos</h2>
-            <p class="subtitulo">Escolha o acompanhamento que faz sentido para o seu momento.</p>
+            <p class="subtitulo">@Segmento.ServicosTexto</p>
             <div class="atendimentos">
                 @foreach (var s in Agenda.Servicos)
                 {
@@ -56,7 +57,10 @@
                             <p>@s.Descricao</p>
                         </div>
                         <p class="atendimento-dados">
-                            <strong>@Formatos.Moeda(s.Valor)</strong>
+                            @if (Segmento.MostraValor)
+                            {
+                                <strong>@Formatos.Moeda(s.Valor)</strong>
+                            }
                             @s.DuracaoMinutos minutos, @(s.PermiteOnline ? "presencial ou online" : "somente presencial")
                             @if (proximo is not null)
                             {
@@ -73,7 +77,7 @@
     <section id="equipe" class="secao secao-alt">
         <div class="container">
             <h2 class="titulo">Nossa equipe</h2>
-            <p class="subtitulo">Profissionais com abordagens diferentes, para encontrar quem combina com você.</p>
+            <p class="subtitulo">@Segmento.EquipeTexto</p>
             <div class="equipe">
                 @foreach (var p in Agenda.Profissionais)
                 {
@@ -98,21 +102,22 @@
         <div class="container como">
             <h2 class="titulo">Como funciona</h2>
             <ol class="etapas">
-                <li><h3>Agende</h3><p>Escolha atendimento, profissional e horário aqui mesmo no site.</p></li>
-                <li><h3>Primeira conversa</h3><p>Na primeira sessão você conta o que está vivendo e tira suas dúvidas.</p></li>
-                <li><h3>Acompanhamento</h3><p>Vocês definem juntos a frequência e os objetivos do processo.</p></li>
+                @foreach (var (nome, texto) in Segmento.Etapas)
+                {
+                    <li><h3>@nome</h3><p>@texto</p></li>
+                }
             </ol>
         </div>
     </section>
 
     <section id="agendar" class="secao secao-alt">
         <div class="container estreito">
-            <h2 class="titulo">Agende sua sessão</h2>
+            <h2 class="titulo">Agende seu horário</h2>
             <p class="subtitulo">
                 Horários com no mínimo 12 horas de antecedência, até @AgendaService.DiasAFrente dias à frente.
                 Feriados nacionais já ficam de fora.
             </p>
-            <FormularioAgendamento @ref="agendamento" />
+            <FormularioAgendamento @ref="agendamento" @key="Segmento.Id" Consultorio="consultorio" />
         </div>
     </section>
 
@@ -120,7 +125,7 @@
         <div class="container estreito">
             <h2 class="titulo">Dúvidas frequentes</h2>
             <div class="faq">
-                @foreach (var (pergunta, resposta) in DadosClinica.Perguntas)
+                @foreach (var (pergunta, resposta) in Segmento.Perguntas)
                 {
                     <details>
                         <summary>@pergunta</summary>
@@ -131,21 +136,21 @@
         </div>
     </section>
 
-    <section class="emergencia">
-        <div class="container">
-            <p>
-                <strong>Precisa de ajuda agora?</strong> Em situação de crise, ligue <strong>188</strong> (CVV, 24 horas, gratuito)
-                ou procure o pronto-socorro mais próximo. Em emergência, ligue <strong>192</strong> (SAMU).
-            </p>
-        </div>
-    </section>
+    @if (Segmento.Aviso is { } aviso)
+    {
+        <section class="emergencia">
+            <div class="container">
+                <p><strong>@aviso.Destaque</strong> @aviso.Texto</p>
+            </div>
+        </section>
+    }
 </main>
 
 <footer id="contato" class="rodape">
     <div class="container rodape-grid">
         <div>
             <p class="marca"><Folha /> @DadosClinica.Nome</p>
-            <p>@DadosClinica.Subtitulo</p>
+            <p>@Segmento.Subtitulo</p>
         </div>
         <div>
             <h3>Contato</h3>
@@ -164,23 +169,46 @@
         </div>
     </div>
     <p class="creditos">
-        Clínica, profissionais e contatos fictícios. Projeto de portfólio de Ana Paula Mourão Greghi
-        <br />Foto da poltrona: <a href="https://www.flickr.com/photos/castawayvintage/5583977007">CastawayVintage</a>, licença <a href="https://creativecommons.org/licenses/by/2.0/deed.pt_BR">CC BY 2.0</a>, com cores ajustadas
+        Clínica, profissionais, registros e contatos fictícios. Projeto de portfólio de Ana Paula Mourão Greghi, em C# com Blazor
+        <br />@Segmento.Foto.Legenda: <a href="@Segmento.Foto.Endereco">@Segmento.Foto.Autor</a>, licença <a href="https://creativecommons.org/licenses/by/2.0/deed.pt_BR">CC BY 2.0</a>, com cores ajustadas
     </p>
 </footer>
+</div>
 
 @code {
     private FormularioAgendamento agendamento = null!;
     private bool menuAberto;
     private readonly Dictionary<string, DateTime?> proximos = [];
 
-    protected override Task OnInitializedAsync() => Task.WhenAll(Agenda.Servicos.Select(s => CarregarProximo(s.Id)));
+    private Consultorio consultorio = null!;
 
-    private async Task CarregarProximo(string servicoId)
+    private Segmento Segmento => consultorio.Segmento;
+    private AgendaService Agenda => consultorio.Agenda;
+    private IAgendaOnline AgendaOnline => consultorio.Online;
+
+    // "?para=estetica" no endereço já abre na área certa (usado nos links do portfólio)
+    protected override Task OnInitializedAsync()
+    {
+        var para = new Uri(Navegacao.Uri).Query.TrimStart('?').Split('&')
+            .FirstOrDefault(p => p.StartsWith("para=", StringComparison.Ordinal))?["para=".Length..];
+        return Trocar(para);
+    }
+
+    private Task Trocar(string? id)
+    {
+        consultorio = Consultorios.Abrir(id);
+        proximos.Clear();
+        menuAberto = false;
+        return Task.WhenAll(Agenda.Servicos.Select(s => CarregarProximo(consultorio, s.Id)));
+    }
+
+    private async Task CarregarProximo(Consultorio origem, string servicoId)
     {
         try
         {
-            var livres = await AgendaOnline.DisponibilidadeAsync(servicoId);
+            var livres = await origem.Online.DisponibilidadeAsync(servicoId);
+            if (origem != consultorio)
+                return; // trocou de área enquanto a agenda respondia
             proximos[servicoId] = livres.Count == 0 ? null : livres.Min(h => h.Data.ToDateTime(h.Horarios.Min()));
             StateHasChanged();
         }

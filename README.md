@@ -16,6 +16,11 @@ O C# roda direto no navegador, então o site é publicado como arquivos estátic
   - validação do formulário com DataAnnotations (telefone com DDD, e-mail, consentimento LGPD)
   - protocolo de confirmação; o horário reservado sai da agenda
 - "Próximo horário disponível" em cada atendimento
+- **Troca de área no topo** (psicologia, fisioterapia e estética): textos, serviços, equipe, foto e cores mudam, o
+  agendamento é o mesmo. O conteúdo de cada área fica em `Data/Segmentos.cs`. Só a psicologia usa a API; as outras
+  usam a agenda simulada. `?para=fisioterapia` ou `?para=estetica` no endereço já abre na área
+- Depois de agendar: **evento pronto para o Google Agenda** e lembrete pronto para o WhatsApp, sem citar o tipo de
+  atendimento (`Services/Lembretes.cs`)
 - Layout responsivo e acessível (navegação por teclado, `aria-*`, respeita "reduzir movimento")
 
 ## Integração com a API

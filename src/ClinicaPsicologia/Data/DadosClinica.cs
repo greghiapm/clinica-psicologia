@@ -6,7 +6,6 @@ namespace ClinicaPsicologia.Data;
 public static class DadosClinica
 {
     public const string Nome = "Acolher";
-    public const string Subtitulo = "Clínica de Psicologia";
     public const string Endereco = "Rua das Palmeiras, 123, sala 4, Centro, Londrina/PR";
     public const string Telefone = "(43) 3000-0000";
     public const string WhatsApp = "(43) 90000-0000";
@@ -29,7 +28,7 @@ public static class DadosClinica
             90, 320m, PermiteOnline: false),
     ];
 
-    private static IReadOnlyList<JanelaAtendimento> Semana(DayOfWeek[] dias, int deHora, int ateHora) =>
+    internal static IReadOnlyList<JanelaAtendimento> Semana(DayOfWeek[] dias, int deHora, int ateHora) =>
         dias.Select(d => new JanelaAtendimento(d, new TimeOnly(deHora, 0), new TimeOnly(ateHora, 0))).ToList();
 
     public static readonly IReadOnlyList<Profissional> Profissionais =

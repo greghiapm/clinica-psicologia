@@ -38,4 +38,6 @@ else
     builder.Services.AddSingleton(sp => new PainelApi(http, sp.GetRequiredService<IPasskeysDoNavegador>()));
 }
 
+builder.Services.AddSingleton<Consultorios>();
+
 await builder.Build().RunAsync();
